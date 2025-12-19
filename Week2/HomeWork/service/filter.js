@@ -35,6 +35,13 @@ export function filterMembers(members, filters) {
     return Object.entries(filters).every(([key, filterValue]) => {
       // entry 메소드 : 객체의 키-값 쌍을 배열로 반환
       // every 메소드 : 모든 조건이 참이어야 true 반환
+      
+      // codeReviewGroup과 age는 숫자 비교
+      if (key === "codeReviewGroup" || key === "age") {
+        return String(member[key]) === filterValue;
+      }
+      
+      // 나머지는 문자열 비교 (소문자 변환)
       const memberValue = String(member[key]).toLowerCase();
       return memberValue === filterValue;
     });
