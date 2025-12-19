@@ -35,9 +35,46 @@ document.addEventListener("DOMContentLoaded", () => {
         const value = member[key];
 
         if (key === "github") {
+          // 깃허브 열: GitHub 프로필로 이동
           cell.innerHTML = `<a href="https://github.com/${value}" target="_blank">${value}</a>`;
+        } else if (key === "name") {
+          // 이름 열: Google 검색으로 이동
+          cell.style.cursor = "pointer";
+          cell.style.textDecoration = "underline";
+          cell.style.color = "#0066cc";
+          cell.textContent = value;
+          cell.addEventListener("click", () => {
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(value)}`, "_blank");
+          });
+        } else if (key === "englishName") {
+          // 영문 이름 열: Google 검색으로 이동
+          cell.style.cursor = "pointer";
+          cell.style.textDecoration = "underline";
+          cell.style.color = "#0066cc";
+          cell.textContent = value;
+          cell.addEventListener("click", () => {
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(value)}`, "_blank");
+          });
         } else if (key === "gender") {
           cell.textContent = value === "male" ? "남자" : "여자";
+        } else if (key === "age") {
+          // 나이 열: Google 검색으로 이동
+          cell.style.cursor = "pointer";
+          cell.style.textDecoration = "underline";
+          cell.style.color = "#0066cc";
+          cell.textContent = value;
+          cell.addEventListener("click", () => {
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(value)}`, "_blank");
+          });
+        } else if (key === "codeReviewGroup") {
+          // 금잔디조 열: Google 검색으로 이동
+          cell.style.cursor = "pointer";
+          cell.style.textDecoration = "underline";
+          cell.style.color = "#0066cc";
+          cell.textContent = value;
+          cell.addEventListener("click", () => {
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(value)}`, "_blank");
+          });
         } else {
           cell.textContent = value;
         }
