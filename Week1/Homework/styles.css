@@ -65,12 +65,10 @@ section {
   white-space: nowrap;
 }
 
-/* 맨 위 항목: 위쪽은 세게, 아래쪽은 조금 둥글게 */
 .nav-item:first-child .nav-link {
   border-radius: 30px 30px 10px 10px;
 }
 
-/* 맨 아래 항목: 위쪽은 조금, 아래쪽은 세게 둥글게 */
 .nav-item:last-child .nav-link {
   border-radius: 10px 10px 30px 30px;
 }
