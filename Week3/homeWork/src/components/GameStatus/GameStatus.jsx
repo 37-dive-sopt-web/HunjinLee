@@ -1,5 +1,5 @@
-// src/components/GameStatus/GameStatus.jsx
 import React, { useCallback } from "react";
+import GameHistory from "../GameHistory/GameHistory";
 
 const LEVEL_OPTIONS = [
   { value: 1, label: "Level 1" },
@@ -17,6 +17,7 @@ const GameStatus = ({
   isGameStarted,
   isGameOver,
   infoMessage,
+  history, 
 }) => {
   const getMessage = useCallback(() => {
     if (isGameOver) {
@@ -54,7 +55,7 @@ const GameStatus = ({
 
       {/* 2. 주요 상태 정보 Grid */}
       <div className="grid grid-cols-3 gap-3 mb-6 text-center">
-        <StatusBox title="남은 시간" value={time.toFixed(2)} unit="s" />
+        <StatusBox title="남은 시간" value={time.toFixed(1)} unit="s" />
         <StatusBox title="성공한 짝" value={`${matchedPairs}/${totalPairs}`} />
         <StatusBox title="시도" value={challenge} />
       </div>
@@ -69,9 +70,10 @@ const GameStatus = ({
       {/* 4. 최근 히스토리 (임시) */}
       <div className="mb-4">
         <p className="mb-2 text-white text-h4 text-bold">최근 히스토리</p>
-        <div className="p-3 bg-primary-300 min-h-[100px]">
+        {/* <div className="p-3 bg-primary-300 min-h-[100px]">
           <p className="flex items-center justify-center text-sm text-white">아직 뒤집은 카드가 없어요</p>
-        </div>
+        </div> */}
+        <GameHistory history={history} />
       </div>
     </div>
   );
